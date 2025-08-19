@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="estilo.css">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Menú de navegación -->
+    <header class="menu">
+        <nav class="cabezado">
+            <div class="logo">
+                <img src="img/LOGO PROYECTO.jpg" alt="Logo">
+            </div>
+            <div class="links" id="menuLinks">
+                <a href="">Inicio</a>
+                <!-- Aquí se inyecta contenido según si hay usuario logueado -->
+            </div>
+        </nav>            
+    </header> 
+
+    <!-- Sección principal tipo hero -->
+    <section class="hero">
+        <div class="hero-texto">
+            <h1>Descubre Profesionales Capacitados</h1>
+            <p>Encuentra personas con la experiencia y habilidades que necesitas para tu proyecto o negocio.</p>
+            <a href="login.html" class="btn-principal">Explorar ahora</a>
+        </div>
+        <div class="hero-imagen">
+            <img src="img\LOGO PROYECTO azul.jpg" alt="Profesiones">
+        </div>
+    </section>
+
+    <!-- Tarjetas -->
+    <section class="cards">
+        <div class="card">
+            <img src="img\area de educacion.jpeg" alt="">
+            <h2>Area Educativa</h2>
+            <a href="backenphp/consulta_proveedor.php?estado=area de educacion" class="btn-card">Entrar</a>
+        </div>
+
+        <div class="card">
+            <img src="img\area digital.jpeg" alt="">
+            <h2>Area Digital</h2>
+            <a href="backenphp/consulta_proveedor.php?estado=area digital" class="btn-card">Entrar</a>
+        </div>
+
+        <div class="card">
+            <img src="img\area de salud.jpeg" alt="">
+            <h2>Area Salud</h2>
+            <a href="backenphp/consulta_proveedor.php?estado=area de salud" class="btn-card">Entrar</a>
+        </div>
+        
+        <div class="card">
+            <img src="img\area infraestructura.jpeg" alt="">
+            <h2>Area Infraestructura</h2>
+            <a href="backenphp/consulta_proveedor.php?estado=area infraestructura " class="btn-card">Entrar</a>
+        </div>
+    </section>
+    <script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const usuario = localStorage.getItem("usuarioNombre");
+        const menu = document.getElementById("menuLinks");
+
+        if (usuario) {
+            menu.innerHTML += `
+                <span>Hola, ${usuario}</span>
+                <button onclick="cerrarSesion()">Cerrar sesión</button>
+                <a href="formP.html" class="btn-crear">creer como proveedor</a>
+            `;
+        } else {
+            menu.innerHTML += `
+                <a href="login.html" id="login">Iniciar sesión</a>
+                <a href="signup.html" class="btn-crear">Crear cuenta</a>
+            `;
+        }
+    });
+
+    function cerrarSesion() {
+        localStorage.removeItem("usuarioNombre");
+        window.location.href = "index.html";
+    }
+    </script>
+
+</body>
+</html>

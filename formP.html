@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Proveedor</title>
+    <link rel="stylesheet" href="estilo.css">
+    <style>
+        .form-container {
+            background: white;
+            max-width: 700px;
+            margin: 3em auto;
+            padding: 2em;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .form-container legend {
+            font-size: 1.2em;
+            margin-bottom: 1em;
+            color: #0055ff;
+            font-weight: bold;
+        }
+
+        .form-container div {
+            margin-bottom: 1em;
+        }
+
+        .form-container label {
+            display: block;
+            margin-bottom: 0.5em;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-container input,
+        .form-container select,
+        .form-container textarea {
+            width: 100%;
+            padding: 0.7em;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .form-container textarea {
+            resize: vertical;
+        }
+
+        .form-container input[type="file"] {
+            padding: 0.4em;
+        }
+
+        .form-container button {
+            background: #0055ff;
+            color: white;
+            padding: 0.8em 2em;
+            border: none;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .form-container button:hover {
+            background: #003bb5;
+        }
+
+        #contenedor-error {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 0.5em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menú de navegación -->
+    <header class="menu">
+        <nav class="cabezado">
+            <div class="logo">
+                <img src="img/LOGO PROYECTO.jpg" alt="Logo">
+            </div>
+            <div class="links" id="menuLinks">
+                <a href="index.html">Inicio</a>
+                <!-- Aquí se inyecta contenido según si hay usuario logueado -->
+            </div>
+        </nav>            
+    </header>
+
+    <!-- Contenedor del formulario -->
+    <div class="form-container">
+        <form action="backenphp/procesar_proveedor.php" method="POST" enctype="multipart/form-data">
+            <fieldset>
+                <legend>Datos del Proveedor</legend>
+
+                <div>
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required />
+                </div>
+
+                <div>
+                    <label for="numero_id">Número de Identificación:</label>
+                    <input type="text" id="numero_id" name="numero_id" required />
+                </div>
+
+                <div>
+                    <label for="numero_telefono">Número de Teléfono:</label>
+                    <input type="tel" id="numero_telefono" name="numero_telefono" required />
+                </div>
+
+                <div>
+                    <label for="Correo">Correo Electrónico:</label>
+                    <input type="email" id="Correo" name="Correo" required />
+                </div>
+
+                <div>
+                    <label for="oficio">Oficio:</label>
+                    <input type="text" id="oficio" name="oficio" required />
+                </div>
+
+                <div>
+                    <label for="Experiencia">Experiencia (años o descripción):</label>
+                    <input type="text" id="Experiencia" name="Experiencia" required />
+                </div>
+
+                <div>
+                    <label for="Descripción">Descripción del Servicio:</label>
+                    <textarea id="Descripción" name="Descripción" rows="4" required></textarea>
+                </div>
+
+                <div>
+                    <label for="Disponibilidad">Disponibilidad:</label>
+                    <select id="Disponibilidad" name="Disponibilidad" required>
+                        <option value="">-- Selecciona --</option>
+                        <option value="Tiempo completo">Tiempo completo</option>
+                        <option value="Medio tiempo">Medio tiempo</option>
+                        <option value="Fines de semana">Fines de semana</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="Foto">Foto de perfil:</label>
+                    <input type="file" id="Foto" name="Foto" accept="image/*" />
+                </div>
+
+                <div>
+                    <label for="Estado">Estado:</label>
+                    <select id="Estado" name="Estado" required>
+                        <option value="">-- Selecciona --</option>
+                        <option value="area de salud">Área de salud</option>
+                        <option value="area infraestructura">Área infraestructura</option>
+                        <option value="area de educacion">Área de educación</option>
+                        <option value="area digital">Área digital</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <div id="contenedor-error"></div>
+
+            <div style="text-align: center; margin-top: 1.5em;">
+                <button type="submit">Guardar Proveedor</button>
+            </div>
+        </form>
+    </div>
+    <script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const usuario = localStorage.getItem("usuarioNombre");
+        const menu = document.getElementById("menuLinks");
+
+        if (usuario) {
+            menu.innerHTML += `
+                <span>Hola, ${usuario}</span>
+                <button onclick="cerrarSesion()">Cerrar sesión</button>
+                <a href="formP.html" class="btn-crear">creer como proveedor</a>
+            `;
+        } else {
+            menu.innerHTML += `
+                <a href="login.html" id="login">Iniciar sesión</a>
+                <a href="signup.html" class="btn-crear">Crear cuenta</a>
+            `;
+        }
+    });
+
+    function cerrarSesion() {
+        localStorage.removeItem("usuarioNombre");
+        window.location.href = "index.html";
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil</title>
+    <link rel="stylesheet" href="estilo2.css">
+</head>
+<body>
+    <header>
+        <h1>Perfil Profesional</h1>
+    </header>
+
+    <main id="contenido">
+        <p>Cargando perfil...</p>
+    </main>
+
+    <script>
+        const perfiles = {
+            carlos: {
+                nombre: "Carlos Martinez",
+                profesion: "Ingeniero Civil",
+                descripcion: "👷 Especializado en diseño estructural y supervisión de obras.",
+                imagen: "img/WhatsApp Image 2025-08-13 at 6.47.18 PM.jpeg"
+            },
+            javier: {
+                nombre: "Javier Valle",
+                profesion: "Abogado",
+                descripcion: "⚖️ Experto en derecho urbanístico y contratos de infraestructura.",
+                imagen: "img/img5.jpeg"
+            },
+            jacobo: {
+                nombre: "Jacobo Amaya",
+                profesion: "Ingeniero Industrial",
+                descripcion: "🏭 Enfocado en optimización de procesos constructivos.",
+                imagen: "img/img6.jpeg"
+            },
+            hellen: {
+                nombre: "Hellen Amaya",
+                profesion: "Arquitecta",
+                descripcion: "🏛️ Diseño sostenible y planificación urbana.",
+                imagen: "img/img7.jpeg"
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        const perfil = perfiles[id];
+
+        if (perfil) {
+            document.getElementById("contenido").innerHTML = `
+                <img src="${perfil.imagen}" alt="${perfil.nombre}" style="width:250px; border-radius:10px;">
+                <h2>${perfil.nombre}</h2>
+                <h3>${perfil.profesion}</h3>
+                <p>${perfil.descripcion}</p>
+                <a href="infraestructura.html">← Volver</a>
+            `;
+        } else {
+            document.getElementById("contenido").innerHTML = `<p>Perfil no encontrado.</p>`;
+        }
+    </script>
+</body>
+</html>

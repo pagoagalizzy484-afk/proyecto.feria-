@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilo.css">
+    <title>Área de Salud</title>
+</head>
+<body>
+    <!-- Menú de navegación -->
+    <header class="menu">
+        <nav class="cabezado">
+            <div class="logo">
+                <img src="img/LOGO PROYECTO.jpg" alt="Logo">
+            </div>
+            <div class="links" id="menuLinks">
+                <a href="index.html">Inicio</a>
+                <!-- Aquí se inyecta contenido según si hay usuario logueado -->
+            </div>
+        </nav>            
+    </header> 
+
+    <!-- Tarjetas -->
+    <section class="cards">
+        <div class="card">
+            <img src="img/img8.jpeg" alt="">
+            <h2>Dr. Edwin Peña</h2>
+            <h3>Dentista</h3>
+            <a href="perfil2.html?id=edwin" class="btn-card">Entrar</a>
+        </div>
+        
+        <div class="card">
+            <img src="img/dr mario.png" alt="">
+            <h2>Dr. Mario Moradel</h2>
+            <h3>Oncólogo</h3>
+            <a href="perfil2.html?id=mario" class="btn-card">Entrar</a>
+        </div>
+           
+        <div class="card">
+            <img src="img/dr bueno.jpeg" alt="">
+            <h2>Dr. Sergio Bueno</h2>
+            <h3>Médico internista</h3>
+            <a href="perfil2.html?id=sergio" class="btn-card">Entrar</a>
+        </div>
+
+        <div class="card">
+            <img src="img/doc ena.jpeg" alt="">
+            <h2>Dra. Ena Valladares</h2>
+            <h3>Nefróloga</h3>
+            <a href="perfil2.html?id=ena" class="btn-card">Entrar</a>
+        </div>
+
+        <div class="card">
+            <img src="img/doc garcia.png" alt="">
+            <h2>Dra. Ilse Garcia</h2>
+            <h3>Médica interna y Nefróloga</h3>
+            <a href="perfil2.html?id=ilse" class="btn-card">Entrar</a>
+        </div>
+    </section>
+      <script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const usuario = localStorage.getItem("usuarioNombre");
+        const menu = document.getElementById("menuLinks");
+
+        if (usuario) {
+            menu.innerHTML += `
+                <span>Hola, ${usuario}</span>
+                <button onclick="cerrarSesion()">Cerrar sesión</button>
+            `;
+        } else {
+            menu.innerHTML += `
+                <a href="login.html" id="login">Iniciar sesión</a>
+                <a href="signup.html" class="btn-crear">Crear cuenta</a>
+            `;
+        }
+    });
+
+    function cerrarSesion() {
+        localStorage.removeItem("usuarioNombre");
+        window.location.href = "index.html";
+    }
+    </script>
+</body>
+</html>
+

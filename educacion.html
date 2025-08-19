@@ -1,0 +1,66 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="estilo.css">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Menú de navegación -->
+    <header class="menu">
+        <nav class="cabezado">
+            <div class="logo">
+                <img src="img/LOGO PROYECTO.jpg" alt="Logo">
+            </div>
+            <div class="links" id="menuLinks">
+                <a href="index.html">Inicio</a>
+                <!-- Aquí se inyecta contenido según si hay usuario logueado -->
+            </div>
+        </nav>            
+    </header> 
+    <!--<main>
+        <a href="index.html">← Volver al inicio</a>
+    </main>-->
+      <script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const usuario = localStorage.getItem("usuarioNombre");
+        const menu = document.getElementById("menuLinks");
+
+        if (usuario) {
+            menu.innerHTML += `
+                <span>Hola, ${usuario}</span>
+                <button onclick="cerrarSesion()">Cerrar sesión</button>
+            `;
+        } else {
+            menu.innerHTML += `
+                <a href="login.html" id="login">Iniciar sesión</a>
+                <a href="signup.html" class="btn-crear">Crear cuenta</a>
+            `;
+        }
+    });
+
+    function cerrarSesion() {
+        localStorage.removeItem("usuarioNombre");
+        window.location.href = "index.html";
+    }
+    </script>
+</body>
+<!-- Tarjetas -->
+    <section class="cards">
+        <div class="card">
+            <img src="img/img1.jpeg" alt="">
+            <h2>Dulce Fonseca</h2>
+            <h3>Maestra de Ingles</h3>
+            <a href="" class="btn-card">Entrar</a>
+        </div>
+
+        <div class="card">
+            <img src="img/ayala.jpeg" alt="">
+            <h2>Alejandra Ayala</h2>
+            <h3>Maestra de Fisica elemental</h3>
+            <a href="" class="btn-card">Entrar</a>
+        </div>
+        </section>
+</html>
+

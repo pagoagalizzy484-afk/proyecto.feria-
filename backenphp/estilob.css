@@ -1,0 +1,155 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-image: url("imagenes/b1c9ef.png");
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+}
+
+/* ===== Menú ===== */
+.menu {
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 0.2em 2em;
+    /*position: sticky;*/
+    top: 0;
+    z-index: 100;
+}
+
+.cabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 128px;
+}
+
+.links {
+    display: flex;
+    gap: 1.5em;
+    align-items: center;
+}
+
+.links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.links a.btn-crear {
+    background: #0055ff;
+    color: white;
+    padding: 0.5em 1em;
+    border-radius: 20px;
+}
+
+.links a.btn-crear:hover {
+    background: #003bb5;
+}
+
+/* ===== Hero ===== */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2em 2em;
+    background: #212b82;
+    color: #ffffff;
+    flex-wrap: wrap;
+}
+
+.hero-texto {
+    max-width: 500px;
+}
+
+.hero-texto h1 {
+    font-size: 2.5em;
+    margin-bottom: 0.5em;
+}
+
+.hero-texto p {
+    font-size: 1.2em;
+    margin-bottom: 1.5em;
+}
+
+.btn-principal {
+    background: white;
+    color: #0055ff;
+    padding: 0.6em 1.2em;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-principal:hover {
+    background: #f0f0f0;
+}
+
+.hero-imagen img {
+    max-width: 400px;
+    border-radius: 10px;
+}
+
+/* ===== Cards ===== */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 2em;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px #212b82;
+    width: 290px;
+    text-align: center;
+    padding-bottom: 1em;
+}
+
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.card h2 {
+    margin-top: 0.8em;
+    font-size: 1.2em;
+}
+
+.card h3 {
+    font-weight: normal;
+    color: gray;
+    margin-bottom: 1em;
+    text-align: center;
+}
+
+.btn-card {
+    display: inline-block;
+    padding: 0.4em 1em;
+    background: #0055ff;
+    color: #ffffff;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+.btn-card:hover {
+    background: #003bb5;
+}

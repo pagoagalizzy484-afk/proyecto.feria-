@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil Médico</title>
+    <link rel="stylesheet" href="estilo2.css">
+</head>
+<body>
+    <header>
+        <h1>Perfil Médico</h1>
+    </header>
+
+    <main id="contenido">
+        <p>Cargando perfil...</p>
+    </main>
+
+    <script>
+        const perfiles = {
+            edwin: {
+                nombre: "Dr. Edwin Peña",
+                profesion: "Dentista",
+                descripcion: "🦷 Especialista en salud bucal y estética dental.",
+                imagen: "img/img8.jpeg"
+            },
+            mario: {
+                nombre: "Dr. Mario Moradel",
+                profesion: "Oncólogo",
+                descripcion: "🎗️ Experto en diagnóstico y tratamiento del cáncer.",
+                imagen: "img/dr mario.png"
+            },
+            sergio: {
+                nombre: "Dr. Sergio Bueno",
+                profesion: "Médico internista",
+                descripcion: "🩺 Atención integral de adultos y enfermedades crónicas.",
+                imagen: "img/dr bueno.jpeg"
+            },
+            ena: {
+                nombre: "Dra. Ena Valladares",
+                profesion: "Nefróloga",
+                descripcion: "💧 Especialista en enfermedades renales y diálisis.",
+                imagen: "img/doc ena.jpeg"
+            },
+            ilse: {
+                nombre: "Dra. Ilse Garcia",
+                profesion: "Médica interna y Nefróloga",
+                descripcion: "🩻 Atención clínica y tratamiento de enfermedades renales.",
+                imagen: "img/doc garcia.png"
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+        const perfil = perfiles[id];
+
+        if (perfil) {
+            document.getElementById("contenido").innerHTML = `
+                <img src="${perfil.imagen}" alt="${perfil.nombre}" style="width:250px; border-radius:10px;">
+                <h2>${perfil.nombre}</h2>
+                <h3>${perfil.profesion}</h3>
+                <p>${perfil.descripcion}</p>
+                <a href="salud.html">← Volver al área de salud</a>
+            `;
+        } else {
+            document.getElementById("contenido").innerHTML = `<p>Perfil no encontrado.</p>`;
+        }
+    </script>
+</body>
+</html>

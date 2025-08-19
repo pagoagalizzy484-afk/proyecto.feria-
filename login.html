@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="estilologin.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h2>Iniciar Sesión</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit">Entrar</button><br><br>
+                <button type="button" class="btn btn-back" onclick="window.location.href='index.html'">Volver al Menú</button>
+                <p class="link">¿No tienes cuenta? <a href="signup.html">Regístrate</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        fetch("http://localhost/trabajo_feria/backenphp/verificaruser.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                Usuario: email,
+                Clave: password
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === "exito") {
+                localStorage.setItem("usuarioNombre", data.nombre);
+                window.location.href = "index.html";
+            } else {
+                alert("Usuario o contraseña incorrectos");
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Error en la conexión al servidor");
+        });
+    });
+    </script>
+</body>
+</html>

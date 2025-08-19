@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilo.css">
+    <title>Área de Infraestructura</title>
+</head>
+<body>
+    <!-- Menú de navegación -->
+    <header class="menu">
+        <nav class="cabezado">
+            <div class="logo">
+                <img src="img/LOGO PROYECTO.jpg" alt="Logo">
+            </div>
+            <div class="links" id="menuLinks">
+                <a href="index.html">Inicio</a>
+                <!-- Aquí se inyecta contenido según si hay usuario logueado -->
+            </div>
+        </nav>            
+    </header> 
+
+    <!-- Tarjetas -->
+    <section class="cards">   
+        <div class="card" id="carlos">
+            <img src="img/WhatsApp Image 2025-08-13 at 6.47.18 PM.jpeg" alt="">
+            <h2>Carlos Martinez</h2>
+            <h3>Ingeniero Civil</h3>
+            <a href="perfil.html?id=carlos" class="btn-card">Entrar</a>
+        </div>
+
+        <div class="card" id="javier">
+            <img src="img/img5.jpeg" alt="">
+            <h2>Javier Valle</h2>
+            <h3>Abogado</h3>
+        <a href="perfil.html?id=javier" class="btn-card">Entrar</a>
+        </div>
+
+        <div class="card" id="jacobo">
+            <img src="img/img6.jpeg" alt="">
+            <h2>Jacobo Amaya</h2>
+            <h3>Ingeniero Industrial</h3>
+          <a href="perfil.html?id=jacobo" class="btn-card">Entrar</a>
+        </div>
+
+        <div class="card" id="hellen">
+            <img src="img/img7.jpeg" alt="">
+            <h2>Hellen Amaya</h2>
+            <h3>Arquitecta</h3>
+           <a href="perfil.html?id=hellen" class="btn-card">Entrar</a>
+        </div>
+    </section>
+     <script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const usuario = localStorage.getItem("usuarioNombre");
+        const menu = document.getElementById("menuLinks");
+
+        if (usuario) {
+            menu.innerHTML += `
+                <span>Hola, ${usuario}</span>
+                <button onclick="cerrarSesion()">Cerrar sesión</button>
+            `;
+        } else {
+            menu.innerHTML += `
+                <a href="login.html" id="login">Iniciar sesión</a>
+                <a href="signup.html" class="btn-crear">Crear cuenta</a>
+            `;
+        }
+    });
+
+    function cerrarSesion() {
+        localStorage.removeItem("usuarioNombre");
+        window.location.href = "index.html";
+    }
+    </script>
+</body>
+</html>
+ 
+
